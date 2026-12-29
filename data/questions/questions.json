@@ -3,12 +3,12 @@
     "id": "q001",
     "query": "¿What is Next.js y qué ventajas ofrece frente a React con Vite?",
     "language": "es",
-    "relevant_pages": ["data/corpus/docs/01-app/02-guides/single-page-applications.mdx", "data/corpus/docs/01-app/02-guides/migrating/from-vite.mdx", "data/corpus/docs/01-app/02-guides/testing/vitest.mdx"]
+    "relevant_pages": ["docs/01-app/02-guides/single-page-applications.mdx", "docs/01-app/02-guides/migrating/from-vite.mdx", "docs/01-app/02-guides/testing/vitest.mdx"]
   },
   {
     "id": "q002",
     "query": "What is the difference between App Router and Pages Router?",
     "language": "en",
-    "relevant_pages": ["data/corpus/docs/index.mdx", "data/corpus/docs/01-app/index.mdx"]
+    "relevant_pages": ["docs/index.mdx", "docs/01-app/index.mdx"]
   }
 ]
