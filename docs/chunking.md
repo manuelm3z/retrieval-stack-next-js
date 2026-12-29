@@ -32,7 +32,9 @@ Invariants enforced by the validator and tests:
 
 ## Deterministic tokenizer and normalizer
 
-Both chunkers use the same tokenizer (`TOKENIZER_ID = "nfkc-lower-alnum"`):
+Both chunkers use the same tokenizer (`TOKENIZER_ID = "nfkc-lower-alnum"`),
+implemented in `pipeline/src/retrieval_stack/tokenize.py` and shared with BM25
+in Phase 2 (`chunks.py` re-exports it for the chunking API):
 
 1. A token is a maximal run of Unicode alphanumeric code points in the source
    text (`str.isalnum()` in Python: Unicode letter and number categories).
