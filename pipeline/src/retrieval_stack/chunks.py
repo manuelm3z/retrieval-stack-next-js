@@ -5,14 +5,6 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Any
 
-from .tokenize import (
-    TOKENIZER_ID,
-    Token,
-    normalize_token,
-    tokenize,
-    tokenize_with_offsets,
-)
-
 _CHUNKER_NAMES = ("fixed", "header")
 _REQUIRED_FIELDS = (
     "chunk_id",

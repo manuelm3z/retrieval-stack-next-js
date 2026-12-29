@@ -15,14 +15,16 @@ from retrieval_stack.chunkers import (
     summarize_chunks,
 )
 from retrieval_stack.chunks import (
-    TOKENIZER_ID,
     Chunk,
     ChunkSchemaError,
     body_start_offset,
     parse_headings,
+    validate_chunk_record,
+)
+from retrieval_stack.tokenize import (
+    TOKENIZER_ID,
     tokenize,
     tokenize_with_offsets,
-    validate_chunk_record,
 )
 
 

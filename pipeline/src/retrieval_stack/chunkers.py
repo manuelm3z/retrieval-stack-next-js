@@ -10,15 +10,13 @@ from pathlib import Path
 from typing import Any
 
 from .chunks import (
-    TOKENIZER_ID,
     Chunk,
     body_start_offset,
     parse_headings,
-    tokenize,
-    tokenize_with_offsets,
 )
 from .corpus import list_mdx_files
 from .questions import load_questions
+from .tokenize import TOKENIZER_ID, tokenize, tokenize_with_offsets
 
 DEFAULT_CHUNK_SIZE_TOKENS = 160
 DEFAULT_OVERLAP_TOKENS = 32
