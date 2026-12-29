@@ -1,5 +1,6 @@
 # Dependencies and caches
 pipeline/.venv/
+pipeline/.cache/
 **/__pycache__/
 **/.pytest_cache/
 *.py[cod]
