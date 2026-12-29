@@ -135,6 +135,25 @@ Download/model-load time is reported separately from query encoding time; the
 browser model load and query latency will be measured with transformers.js in
 Phase 7.
 
+## Cross-encoder reranker (Phase 5)
+
+Phase 5 adds the optional multilingual cross-encoder
+`Horizon-Labs/multilingual-reranker-small` (141M parameters, Apache-2.0,
+revision `71cee4be46041e0d204350b57189e5903fe735e1`).
+
+| Use | Repository | Revision | Output | Size |
+| --- | --- | --- | --- | ---: |
+| Python offline pipeline | `Horizon-Labs/multilingual-reranker-small` | `71cee4be46041e0d204350b57189e5903fe735e1` | One raw relevance logit per query/passage pair | `model.safetensors`: 562,581,852 B |
+| Browser (Phase 7) | `Horizon-Labs/multilingual-reranker-small` | `71cee4be46041e0d204350b57189e5903fe735e1` | `dtype: "q8"` -> `onnx/model_quantized.onnx` | 268,407,694 B model; ~302,820,204 B total with tokenizer/config |
+
+Selected after checking `onnx-community/gte-multilingual-reranker-base`
+(transformers.js 4.4.0 rejects its custom `new` model type) and
+`onnx-community/bge-reranker-v2-m3-ONNX` (570.7 MB quantized, about twice
+this payload). `jinaai/jina-reranker-v2-base-multilingual` was rejected for
+its CC-BY-NC-4.0 license. Python compatibility and the transformers.js direct
+`AutoTokenizer`/`AutoModelForSequenceClassification` path were verified; see
+`docs/reranking.md` for details, API, and latency measurements.
+
 ## Verify locally
 
 From `pipeline/`:
@@ -143,5 +162,5 @@ From `pipeline/`:
 uv run pytest -q
 ```
 
-Expected: all tests pass (92 at the end of Phase 3), including dense and cache
-tests, with no network access.
+Expected: all tests pass (110 at the end of Phase 5), including dense, cache
+and reranker tests, with no network access.
