@@ -1,0 +1,17 @@
+[
+  {
+    "id": "q001",
+    "query": "How do I install Next.js in a new project?",
+    "language": "en",
+    "relevant_pages": ["docs/01-app/01-getting-started/01-installation.mdx"]
+  },
+  {
+    "id": "q002",
+    "query": "¿Cómo funciona el cacheo de datos en el App Router?",
+    "language": "es",
+    "relevant_pages": [
+      "docs/01-app/01-getting-started/08-caching.mdx",
+      "docs/01-app/02-guides/caching-without-cache-components.mdx"
+    ]
+  }
+]

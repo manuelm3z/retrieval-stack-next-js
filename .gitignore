@@ -1,0 +1,14 @@
+# Dependencies and caches
+pipeline/.venv/
+**/__pycache__/
+**/.pytest_cache/
+*.py[cod]
+
+# Generated corpus checkout
+data/corpus/
+
+# Superpowers workspace / ledger
+.superpowers/
+
+# Local editor/OS noise
+.DS_Store
