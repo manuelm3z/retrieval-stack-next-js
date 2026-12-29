@@ -1,12 +1,17 @@
 from __future__ import annotations
 
 import re
-import unicodedata
 from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Any
 
-TOKENIZER_ID = "nfkc-lower-alnum"
+from .tokenize import (
+    TOKENIZER_ID,
+    Token,
+    normalize_token,
+    tokenize,
+    tokenize_with_offsets,
+)
 
 _CHUNKER_NAMES = ("fixed", "header")
 _REQUIRED_FIELDS = (
@@ -25,13 +30,6 @@ _CLOSING_HASHES_RE = re.compile(r"[ \t]+#+$")
 
 class ChunkSchemaError(ValueError):
     """Raised when a serialized chunk record does not match the shared schema."""
-
-
-@dataclass(frozen=True)
-class Token:
-    text: str
-    start: int
-    end: int
 
 
 @dataclass(frozen=True)
@@ -148,34 +146,6 @@ def validate_chunk_record(record: Mapping[str, Any]) -> None:
     config = record["config"]
     if not isinstance(config, dict):
         raise _schema_error("config", "must be an object")
-
-
-def normalize_token(raw: str) -> str:
-    return unicodedata.normalize("NFKC", raw).lower()
-
-
-def tokenize_with_offsets(text: str) -> list[Token]:
-    tokens: list[Token] = []
-    start: int | None = None
-    for index, char in enumerate(text):
-        if char.isalnum():
-            if start is None:
-                start = index
-            continue
-        if start is not None and unicodedata.category(char).startswith("M"):
-            continue
-        if start is not None:
-            raw = text[start:index]
-            tokens.append(Token(normalize_token(raw), start, index))
-            start = None
-    if start is not None:
-        raw = text[start:]
-        tokens.append(Token(normalize_token(raw), start, len(text)))
-    return tokens
-
-
-def tokenize(text: str) -> list[str]:
-    return [token.text for token in tokenize_with_offsets(text)]
 
 
 def body_start_offset(text: str) -> int:
