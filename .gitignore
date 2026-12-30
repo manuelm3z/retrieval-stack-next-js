@@ -8,6 +8,10 @@ pipeline/.cache/
 # Generated corpus checkout
 data/corpus/
 
+# Web dependencies and build output
+web/node_modules/
+web/dist/
+
 # Superpowers workspace / ledger
 .superpowers/
 

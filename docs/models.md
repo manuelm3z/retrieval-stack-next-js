@@ -131,9 +131,10 @@ Measured on 2026-12-29 on Apple M4 Pro, 24 GiB RAM, macOS 27.3.1, CPU device
 | Cache hit | `embed_texts` for one previously cached query | 0.0003 s |
 
 These are **Python offline CPU measurements**, not browser measurements.
-Download/model-load time is reported separately from query encoding time; the
-browser model load and query latency will be measured with transformers.js in
-Phase 7.
+Download/model-load time is reported separately from query encoding time.
+I wire the browser dense query encoder with `transformers.js`, but
+browser model load and query latency have not been measured in a real browser
+in this environment yet.
 
 ## Cross-encoder reranker (Phase 5)
 
