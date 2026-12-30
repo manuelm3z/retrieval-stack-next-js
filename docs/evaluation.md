@@ -146,6 +146,25 @@ uv run python -m retrieval_stack.evaluate \
   --output ../data/evaluation/metrics.json
 ```
 
+## Refresh after editing the questions
+
+From the repository root, run the one-shot refresh script after editing
+`data/questions/questions.json`:
+
+```sh
+pnpm run eval:refresh
+```
+
+It validates the question file against the pinned corpus (warns if the count is
+outside 30-50), re-runs all four variants and writes
+`data/evaluation/metrics.json`, re-exports and verifies
+`web/public/artifacts/` (including the new manifest hashes), and prints an
+overall metric summary. It reminds you to update the results tables in the
+documentation; those are not rewritten automatically.
+
+The script lives at `scripts/refresh-evaluation.sh`; you can also invoke it
+directly with `./scripts/refresh-evaluation.sh` or via `npm run eval:refresh`.
+
 The default embedding cache is `pipeline/.cache/embeddings/` (ignored by Git).
 The JSON report (`schema_version: 1`) records:
 

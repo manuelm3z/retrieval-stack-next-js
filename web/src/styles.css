@@ -147,6 +147,7 @@ form > label {
 .snippet {
   margin: 0.25rem 0;
   color: #374151;
+  overflow: hidden;
 }
 
 .score {
