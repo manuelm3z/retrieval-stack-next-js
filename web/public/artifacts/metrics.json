@@ -1,0 +1,417 @@
+{
+  "schema_version": 1,
+  "pipeline": "python_offline_cpu",
+  "corpus": {
+    "revision": "038bada18562e9fbc3485306c97cfda058c8496e",
+    "chunks": 3919,
+    "pages": 478
+  },
+  "questions": {
+    "path": "data/questions/questions.json",
+    "count": 2,
+    "by_language": {
+      "en": 1,
+      "es": 1
+    }
+  },
+  "chunker": "fixed",
+  "chunker_config": {
+    "chunk_size_tokens": 160,
+    "overlap_tokens": 32
+  },
+  "bm25": {
+    "k1": 1.5,
+    "b": 0.75,
+    "tokenizer": "nfkc-lower-alnum"
+  },
+  "dense": {
+    "model_id": "intfloat/multilingual-e5-small",
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "dimensions": 384
+  },
+  "rrf": {
+    "k": 60.0,
+    "source_top_k": 20
+  },
+  "reranker": {
+    "model_id": "Horizon-Labs/multilingual-reranker-small",
+    "revision": "71cee4be46041e0d204350b57189e5903fe735e1",
+    "max_sequence_length": 512,
+    "candidates": 20,
+    "top_n": 10
+  },
+  "evaluation": {
+    "variants": [
+      "bm25",
+      "dense",
+      "rrf",
+      "rrf_rerank"
+    ],
+    "top_k": 10,
+    "recall_k_values": [
+      1,
+      5,
+      10
+    ]
+  },
+  "latency_protocol": {
+    "scope": "python_offline_cpu",
+    "timer": "time.perf_counter",
+    "warmup_runs_per_question": 1,
+    "measured_runs_per_question": 5,
+    "aggregation": "median and nearest-rank p95 over every measured run of every question in the variant, including retrieval work, query encoding and fusion or reranking",
+    "query_embedding_cache": false,
+    "model_load_included": false,
+    "model_load_ms": {
+      "dense_encoder_ms": 3537.9551,
+      "reranker_ms": 1094.6231
+    }
+  },
+  "hardware": {
+    "platform": "macOS-27.3.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "processor": "arm",
+    "cpu_count": 12,
+    "python": "3.12.16",
+    "packages": {
+      "numpy": "2.6.0",
+      "sentence-transformers": "6.3.0",
+      "torch": "2.16.0",
+      "transformers": "5.27.1"
+    }
+  },
+  "variants": {
+    "bm25": {
+      "metrics": {
+        "overall": {
+          "questions": 2,
+          "recall@1": 0.41666666666666663,
+          "recall@5": 0.75,
+          "recall@10": 0.75,
+          "mrr": 1.0
+        },
+        "en": {
+          "questions": 1,
+          "recall@1": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 1.0
+        },
+        "es": {
+          "questions": 1,
+          "recall@1": 0.3333333333333333,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        }
+      },
+      "latency_ms": {
+        "runs": 10,
+        "median_ms": 3.2562,
+        "p95_ms": 4.0738,
+        "min_ms": 2.887,
+        "max_ms": 4.0738
+      },
+      "questions": [
+        {
+          "id": "q001",
+          "language": "es",
+          "ranked_pages": [
+            "docs/01-app/02-guides/migrating/from-vite.mdx",
+            "docs/01-app/02-guides/testing/vitest.mdx",
+            "docs/01-app/02-guides/single-page-applications.mdx",
+            "docs/01-app/03-api-reference/08-turbopack.mdx",
+            "docs/01-app/02-guides/view-transitions.mdx"
+          ],
+          "relevant_pages": [
+            "docs/01-app/02-guides/single-page-applications.mdx",
+            "docs/01-app/02-guides/migrating/from-vite.mdx",
+            "docs/01-app/02-guides/testing/vitest.mdx"
+          ],
+          "metrics": {
+            "recall@1": 0.3333333333333333,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0
+          }
+        },
+        {
+          "id": "q002",
+          "language": "en",
+          "ranked_pages": [
+            "docs/index.mdx",
+            "docs/01-app/02-guides/css-in-js.mdx",
+            "docs/01-app/03-api-reference/02-components/index.mdx",
+            "docs/01-app/03-api-reference/04-functions/index.mdx",
+            "docs/02-pages/04-api-reference/04-config/01-next-config-js/crossOrigin.mdx",
+            "docs/01-app/02-guides/migrating/app-router-migration.mdx",
+            "docs/04-community/01-contribution-guide.mdx",
+            "docs/01-app/03-api-reference/05-config/01-next-config-js/distDir.mdx"
+          ],
+          "relevant_pages": [
+            "docs/index.mdx",
+            "docs/01-app/index.mdx"
+          ],
+          "metrics": {
+            "recall@1": 0.5,
+            "recall@5": 0.5,
+            "recall@10": 0.5,
+            "mrr": 1.0
+          }
+        }
+      ]
+    },
+    "dense": {
+      "metrics": {
+        "overall": {
+          "questions": 2,
+          "recall@1": 0.41666666666666663,
+          "recall@5": 0.5833333333333333,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        "en": {
+          "questions": 1,
+          "recall@1": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        "es": {
+          "questions": 1,
+          "recall@1": 0.3333333333333333,
+          "recall@5": 0.6666666666666666,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        }
+      },
+      "latency_ms": {
+        "runs": 10,
+        "median_ms": 9.3306,
+        "p95_ms": 9.9305,
+        "min_ms": 8.97,
+        "max_ms": 9.9305
+      },
+      "questions": [
+        {
+          "id": "q001",
+          "language": "es",
+          "ranked_pages": [
+            "docs/01-app/02-guides/single-page-applications.mdx",
+            "docs/01-app/02-guides/migrating/from-vite.mdx",
+            "docs/01-app/04-glossary.mdx",
+            "docs/01-app/01-getting-started/04-linking-and-navigating.mdx",
+            "docs/01-app/02-guides/upgrading/version-16.mdx",
+            "docs/01-app/03-api-reference/05-config/01-next-config-js/reactCompiler.mdx",
+            "docs/01-app/03-api-reference/05-config/02-typescript.mdx",
+            "docs/01-app/02-guides/testing/vitest.mdx",
+            "docs/03-architecture/index.mdx"
+          ],
+          "relevant_pages": [
+            "docs/01-app/02-guides/single-page-applications.mdx",
+            "docs/01-app/02-guides/migrating/from-vite.mdx",
+            "docs/01-app/02-guides/testing/vitest.mdx"
+          ],
+          "metrics": {
+            "recall@1": 0.3333333333333333,
+            "recall@5": 0.6666666666666666,
+            "recall@10": 1.0,
+            "mrr": 1.0
+          }
+        },
+        {
+          "id": "q002",
+          "language": "en",
+          "ranked_pages": [
+            "docs/01-app/index.mdx",
+            "docs/02-pages/03-building-your-application/01-routing/index.mdx",
+            "docs/02-pages/index.mdx",
+            "docs/04-community/01-contribution-guide.mdx",
+            "docs/01-app/03-api-reference/05-config/01-next-config-js/rewrites.mdx",
+            "docs/index.mdx",
+            "docs/01-app/03-api-reference/04-functions/next-request.mdx",
+            "docs/02-pages/03-building-your-application/01-routing/01-pages-and-layouts.mdx",
+            "docs/01-app/01-getting-started/15-route-handlers.mdx",
+            "docs/01-app/03-api-reference/02-components/index.mdx"
+          ],
+          "relevant_pages": [
+            "docs/index.mdx",
+            "docs/01-app/index.mdx"
+          ],
+          "metrics": {
+            "recall@1": 0.5,
+            "recall@5": 0.5,
+            "recall@10": 1.0,
+            "mrr": 1.0
+          }
+        }
+      ]
+    },
+    "rrf": {
+      "metrics": {
+        "overall": {
+          "questions": 2,
+          "recall@1": 0.41666666666666663,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        "en": {
+          "questions": 1,
+          "recall@1": 0.5,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        "es": {
+          "questions": 1,
+          "recall@1": 0.3333333333333333,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        }
+      },
+      "latency_ms": {
+        "runs": 10,
+        "median_ms": 11.823,
+        "p95_ms": 12.3972,
+        "min_ms": 11.5106,
+        "max_ms": 12.3972
+      },
+      "questions": [
+        {
+          "id": "q001",
+          "language": "es",
+          "ranked_pages": [
+            "docs/01-app/02-guides/migrating/from-vite.mdx",
+            "docs/01-app/02-guides/single-page-applications.mdx",
+            "docs/01-app/02-guides/testing/vitest.mdx",
+            "docs/01-app/04-glossary.mdx",
+            "docs/01-app/01-getting-started/04-linking-and-navigating.mdx",
+            "docs/01-app/02-guides/upgrading/version-16.mdx"
+          ],
+          "relevant_pages": [
+            "docs/01-app/02-guides/single-page-applications.mdx",
+            "docs/01-app/02-guides/migrating/from-vite.mdx",
+            "docs/01-app/02-guides/testing/vitest.mdx"
+          ],
+          "metrics": {
+            "recall@1": 0.3333333333333333,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0
+          }
+        },
+        {
+          "id": "q002",
+          "language": "en",
+          "ranked_pages": [
+            "docs/index.mdx",
+            "docs/01-app/03-api-reference/02-components/index.mdx",
+            "docs/01-app/03-api-reference/04-functions/index.mdx",
+            "docs/02-pages/04-api-reference/04-config/01-next-config-js/crossOrigin.mdx",
+            "docs/01-app/index.mdx",
+            "docs/01-app/02-guides/css-in-js.mdx",
+            "docs/02-pages/03-building-your-application/01-routing/index.mdx",
+            "docs/02-pages/index.mdx",
+            "docs/04-community/01-contribution-guide.mdx",
+            "docs/01-app/03-api-reference/05-config/01-next-config-js/rewrites.mdx"
+          ],
+          "relevant_pages": [
+            "docs/index.mdx",
+            "docs/01-app/index.mdx"
+          ],
+          "metrics": {
+            "recall@1": 0.5,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0
+          }
+        }
+      ]
+    },
+    "rrf_rerank": {
+      "metrics": {
+        "overall": {
+          "questions": 2,
+          "recall@1": 0.41666666666666663,
+          "recall@5": 0.5833333333333333,
+          "recall@10": 0.75,
+          "mrr": 1.0
+        },
+        "en": {
+          "questions": 1,
+          "recall@1": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 1.0
+        },
+        "es": {
+          "questions": 1,
+          "recall@1": 0.3333333333333333,
+          "recall@5": 0.6666666666666666,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        }
+      },
+      "latency_ms": {
+        "runs": 10,
+        "median_ms": 403.9038,
+        "p95_ms": 607.2813,
+        "min_ms": 352.243,
+        "max_ms": 607.2813
+      },
+      "questions": [
+        {
+          "id": "q001",
+          "language": "es",
+          "ranked_pages": [
+            "docs/01-app/02-guides/single-page-applications.mdx",
+            "docs/01-app/03-api-reference/05-config/01-next-config-js/reactCompiler.mdx",
+            "docs/01-app/02-guides/migrating/from-vite.mdx",
+            "docs/03-architecture/index.mdx",
+            "docs/01-app/03-api-reference/05-config/02-typescript.mdx",
+            "docs/01-app/02-guides/testing/vitest.mdx"
+          ],
+          "relevant_pages": [
+            "docs/01-app/02-guides/single-page-applications.mdx",
+            "docs/01-app/02-guides/migrating/from-vite.mdx",
+            "docs/01-app/02-guides/testing/vitest.mdx"
+          ],
+          "metrics": {
+            "recall@1": 0.3333333333333333,
+            "recall@5": 0.6666666666666666,
+            "recall@10": 1.0,
+            "mrr": 1.0
+          }
+        },
+        {
+          "id": "q002",
+          "language": "en",
+          "ranked_pages": [
+            "docs/index.mdx",
+            "docs/02-pages/index.mdx",
+            "docs/01-app/03-api-reference/05-config/01-next-config-js/rewrites.mdx",
+            "docs/01-app/03-api-reference/02-components/index.mdx",
+            "docs/01-app/03-api-reference/04-functions/index.mdx",
+            "docs/02-pages/04-api-reference/04-config/01-next-config-js/crossOrigin.mdx",
+            "docs/04-community/01-contribution-guide.mdx",
+            "docs/01-app/03-api-reference/02-components/link.mdx",
+            "docs/02-pages/03-building-your-application/01-routing/index.mdx",
+            "docs/01-app/02-guides/css-in-js.mdx"
+          ],
+          "relevant_pages": [
+            "docs/index.mdx",
+            "docs/01-app/index.mdx"
+          ],
+          "metrics": {
+            "recall@1": 0.5,
+            "recall@5": 0.5,
+            "recall@10": 0.5,
+            "mrr": 1.0
+          }
+        }
+      ]
+    }
+  }
+}

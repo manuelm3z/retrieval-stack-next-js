@@ -178,7 +178,8 @@ The JSON report (`schema_version: 1`) records:
   nearest-rank p95.
 - All numbers are **Python offline CPU measurements**
   (`latency_protocol.scope = "python_offline_cpu"`), not browser measurements.
-  Browser load and latency are measured in Phase 7.
+  The web demo labels these values as Python offline CPU measurements and has
+  not measured browser model load or query latency yet.
 
 ## Results on the current question file
 

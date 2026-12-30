@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "artifact_schema": "retrieval-stack-artifacts",
+  "corpus": {
+    "revision": "038bada18562e9fbc3485306c97cfda058c8496e",
+    "chunks": 3919,
+    "pages": 478
+  },
+  "chunker": "fixed",
+  "chunker_config": {
+    "chunk_size_tokens": 160,
+    "overlap_tokens": 32
+  },
+  "bm25": {
+    "k1": 1.5,
+    "b": 0.75,
+    "tokenizer": "nfkc-lower-alnum"
+  },
+  "dense": {
+    "model_id": "intfloat/multilingual-e5-small",
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "dimensions": 384,
+    "browser_model_id": "Xenova/multilingual-e5-small",
+    "browser_model_revision": "761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+    "browser_dtype": "q8",
+    "vectors_file": "dense.json"
+  },
+  "rrf": {
+    "k": 60.0,
+    "source_top_k": 20
+  },
+  "reranker": {
+    "model_id": "Horizon-Labs/multilingual-reranker-small",
+    "revision": "71cee4be46041e0d204350b57189e5903fe735e1",
+    "browser_dtype": "q8",
+    "max_sequence_length": 512,
+    "candidates": 20,
+    "top_n": 10
+  },
+  "evaluation": {
+    "variants": [
+      "bm25",
+      "dense",
+      "rrf",
+      "rrf_rerank"
+    ],
+    "top_k": 10,
+    "recall_k_values": [
+      1,
+      5,
+      10
+    ],
+    "metrics_file": "metrics.json"
+  },
+  "files": [
+    {
+      "path": "bm25.json",
+      "bytes": 3566505,
+      "sha256": "3b3fbbefc2975510e0812eef288c66dca93ed50d05656f887099c53f414e2226"
+    },
+    {
+      "path": "chunks.json",
+      "bytes": 5450691,
+      "sha256": "6a35c523956d77bc76daa2d1667c119762e71a0ee3d9d27d93819d71f6b9d95d"
+    },
+    {
+      "path": "dense.json",
+      "bytes": 8026478,
+      "sha256": "8c51458e7fd453627077ac4f337f775e887ef48c956f9ddfb1e90c96b3d7813d"
+    },
+    {
+      "path": "metrics.json",
+      "bytes": 12485,
+      "sha256": "2e4880cdba34ba5126e50b3920afa8bc7f1854d94fd63624f6e0e4848372bde9"
+    },
+    {
+      "path": "models.json",
+      "bytes": 632,
+      "sha256": "fb4ef413904088f1dbb12f04f2d5ed9804b54bd461c62481718c90427d306a73"
+    }
+  ]
+}

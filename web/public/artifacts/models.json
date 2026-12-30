@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "dense": {
+    "model_id": "Xenova/multilingual-e5-small",
+    "revision": "761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+    "dtype": "q8",
+    "query_prefix": "query: "
+  },
+  "reranker": {
+    "model_id": "Horizon-Labs/multilingual-reranker-small",
+    "revision": "71cee4be46041e0d204350b57189e5903fe735e1",
+    "dtype": "q8",
+    "onnx_file": "onnx/model_quantized.onnx",
+    "max_sequence_length": 512,
+    "candidates": 20,
+    "top_n": 10
+  },
+  "evaluation": {
+    "scope": "python_offline_cpu",
+    "model_load_ms": {
+      "dense_encoder_ms": 3537.9551,
+      "reranker_ms": 1094.6231
+    }
+  }
+}
