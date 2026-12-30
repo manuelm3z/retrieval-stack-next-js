@@ -1,0 +1,7 @@
+{
+  "name": "retrieval-stack",
+  "private": true,
+  "scripts": {
+    "eval:refresh": "bash scripts/refresh-evaluation.sh"
+  }
+}
