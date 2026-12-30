@@ -16,6 +16,7 @@ jobs:
   deploy-web:
     name: Deploy web to Cloudflare Pages
     runs-on: ubuntu-latest
+    environment: production
     defaults:
       run:
         working-directory: web
@@ -37,5 +38,5 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: web
-          command: pages deploy dist --project-name=retrieval-stack --branch=main
+          command: pages deploy dist --project-name=retrieval-stack-next-js --branch=main
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
